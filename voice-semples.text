@@ -1,7 +1,11 @@
 # Voice samples for the SeraphicHaze portfolio.
 #
-# Upload your audio files to assets/voice/ first.
-# Then add one sample per line in this format:
+# Live samples are loaded from the public txtnode note:
+# https://txtnode.com/notes/seraphichaze-voice
+#
+# This local file is only a fallback if txtnode is unavailable.
+#
+# Format:
 # Title | assets/voice/file-name.mp3 | Optional note
 #
 # Examples:
@@ -11,7 +15,3 @@
 #
 # Blank lines and lines starting with # are ignored.
 # Supported audio types: mp3, wav, ogg, m4a, aac, flac, opus, webm
-#
-# Uncomment and edit the lines below when your audio is ready:
-# Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
-# Character demo | assets/voice/character-demo.mp3 | Dramatic voice

@@ -17,10 +17,11 @@ No build step is required. Open `index.html` through any static server, or uploa
 
 ## Voice samples
 
-1. Open `assets/voice/` on GitHub.
-2. Click **Add file**, then **Upload files**.
-3. Drag your mp3 or wav files in and click **Commit changes**.
-4. Open `voice-semples.text` in the repo root and add one line per sample:
+Live voice sample lines are loaded from a public txtnode note:
+
+https://txtnode.com/notes/seraphichaze-voice
+
+The note is editable without login. Add one sample per line in this format:
 
 ```text
 Title | assets/voice/file-name.mp3 | Optional note
@@ -34,9 +35,11 @@ Character demo | assets/voice/character-demo.mp3 | Dramatic voice
 Short demo | assets/voice/short-demo.wav | Soft and calm tone
 ```
 
-Blank lines and lines starting with `#` are ignored. The player supports mp3, wav, ogg, m4a, aac, flac, opus and webm. Keep the file name exactly `voice-semples.text` because the page loads that path. Keep audio files inside `assets/voice/` and use simple lowercase file names without spaces.
+Upload the audio files to `assets/voice/` in this repo first. Then add or edit the lines in the txtnode note. Blank lines and lines starting with `#` are ignored. The player supports mp3, wav, ogg, m4a, aac, flac, opus and webm.
 
-If the file has no active lines, the page shows the built in empty state. When links are added, the player builds the list automatically on the next page load.
+The page connects to the txtnode note through Socket.IO on every load. If txtnode is unavailable, the player falls back to `voice-semples.text` in this repo. Keep audio files inside `assets/voice/` and use simple lowercase file names without spaces.
+
+The public txtnode note can be edited by anyone who has the link, so only share it with people you trust.
 
 ## Gallery data
 

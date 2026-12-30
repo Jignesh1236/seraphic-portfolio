@@ -497,18 +497,74 @@
       list.innerHTML = voiceEmptyMarkup();
     };
 
-    if (!window.fetch) {
-      showEmpty();
-      return;
-    }
+    var loadRemoteText = function () {
+      return new Promise(function (resolve, reject) {
+        if (!window.io) {
+          reject(new Error("Socket.IO is not available"));
+          return;
+        }
 
-    fetch("voice-semples.text", { cache: "no-store" })
-      .then(function (response) {
+        var socket = window.io("https://txtnode.com/notes", {
+          autoConnect: true,
+          transports: ["websocket"],
+          timeout: 12000,
+          reconnectionAttempts: 1
+        });
+        var finished = false;
+        var timer = window.setTimeout(function () {
+          finish(new Error("Txtnode request timed out"));
+        }, 12000);
+
+        function finish(error, text) {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timer);
+          try {
+            socket.disconnect();
+          } catch (disconnectError) {}
+          if (error) reject(error);
+          else resolve(text || "");
+        }
+
+        socket.on("connect", function () {
+          socket.emit("note:join", "seraphichaze-voice");
+        });
+        socket.on("note:sync", function (data) {
+          finish(null, data && typeof data.content === "string" ? data.content : "");
+        });
+        socket.on("note:error", function () {
+          finish(new Error("Txtnode note could not be loaded"));
+        });
+        socket.on("connect_error", function (error) {
+          finish(error || new Error("Txtnode connection failed"));
+        });
+      });
+    };
+
+    var loadLocalText = function () {
+      if (!window.fetch) return Promise.resolve("");
+      return fetch("voice-semples.text", { cache: "no-store" }).then(function (response) {
         if (!response.ok) throw new Error("Voice file could not be loaded");
         return response.text();
+      });
+    };
+
+    loadRemoteText()
+      .catch(function () {
+        return "";
       })
-      .then(function (text) {
-        var samples = parseVoiceSamples(text);
+      .then(function (remoteText) {
+        var remoteSamples = parseVoiceSamples(remoteText);
+        if (remoteSamples.length) return remoteSamples;
+        return loadLocalText()
+          .then(function (localText) {
+            return parseVoiceSamples(localText);
+          })
+          .catch(function () {
+            return [];
+          });
+      })
+      .then(function (samples) {
         if (!samples.length) {
           showEmpty();
           return;
