@@ -1,0 +1,12 @@
+# Voice samples for the SeraphicHaze portfolio.
+# Add one sample per line in this format:
+# Title | Direct audio URL | Optional note
+#
+# A direct audio URL on its own also works. The title will be taken from the file name.
+# Blank lines and lines starting with # are ignored.
+#
+# Examples:
+# Voice reel | https://example.com/voice-reel.mp3 | Character voices and narration
+# https://example.com/short-demo.wav
+#
+# Supported audio types: mp3, wav, ogg, m4a, aac, flac, opus, webm

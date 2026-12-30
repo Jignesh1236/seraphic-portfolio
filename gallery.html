@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | SeraphicHaze</title>
+  <meta name="description" content="Every post from SeraphicHaze on Instagram and YouTube, collected in one clean gallery.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:title" content="Gallery | SeraphicHaze">
+  <meta property="og:description" content="Every post from SeraphicHaze on Instagram and YouTube, collected in one clean gallery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/yt-haze.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="gallery">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="shell nav-shell">
+      <a class="brand" href="index.html" aria-label="SeraphicHaze home">
+        <img class="brand-avatar" src="assets/discord-avatar.png" alt="" width="256" height="256">
+        <span class="brand-text">SeraphicHaze</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="gallery.html" data-nav="gallery">Gallery</a>
+        <a href="index.html#voice">Voice</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-mobile-cta" href="https://discord.com/invite/vgx9t4AUTx" target="_blank" rel="noopener">Join Discord</a>
+      </nav>
+
+      <a class="nav-cta" href="https://discord.com/invite/vgx9t4AUTx" target="_blank" rel="noopener">
+        Join Discord
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="gallery-hero">
+      <div class="shell">
+        <h1 class="page-title">Gallery<span aria-hidden="true">.</span></h1>
+        <div class="gallery-intro">
+          <p>Every post from Instagram and both YouTube channels, collected in one place. Tap any card to open it and see more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="shell">
+        <div class="gallery-toolbar">
+          <div class="filter-row" role="group" aria-label="Filter gallery posts">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="instagram" aria-pressed="false">Instagram</button>
+            <button class="filter-btn" type="button" data-filter="youtube" aria-pressed="false">YouTube</button>
+            <button class="filter-btn" type="button" data-filter="seraphichaze" aria-pressed="false">SeraphicHaze</button>
+            <button class="filter-btn" type="button" data-filter="seraphicextrs" aria-pressed="false">SeraphicExtrs</button>
+          </div>
+        </div>
+
+        <div class="masonry masonry-gallery" id="galleryGrid" aria-label="Gallery posts"></div>
+        <div class="gallery-empty" id="galleryEmpty" hidden>
+          <h3>Nothing here yet.</h3>
+          <p>Try another filter to see more posts.</p>
+        </div>
+        <noscript><p class="noscript-note">Enable JavaScript to view the gallery.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-top">
+      <a class="brand" href="index.html" aria-label="SeraphicHaze home">
+        <img class="brand-avatar" src="assets/discord-avatar.png" alt="" width="256" height="256">
+        <span class="brand-text">SeraphicHaze</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#voice">Voice</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="back-top" href="#main">
+        Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">SeraphicHaze</div>
+    <div class="shell footer-bottom">
+      <span>© 2026 SeraphicHaze. All rights reserved.</span>
+      <span>Voice actor / Creator / Gamer</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous post">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="lightbox-dialog" role="document">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close post">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-info">
+        <span class="lightbox-source" id="lightboxSource"></span>
+        <h2 class="lightbox-title" id="lightboxTitle"></h2>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+        <a class="btn btn-primary lightbox-link" id="lightboxLink" href="#" target="_blank" rel="noopener">
+          <span id="lightboxLinkText">Open post</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next post">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+</body>
+</html>
