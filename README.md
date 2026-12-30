@@ -21,23 +21,23 @@ Live voice sample lines are loaded from a public txtnode note:
 
 https://txtnode.com/notes/seraphichaze-voice
 
-The note is editable without login. Add one sample per line in this format:
+The note is editable without login. Audio files are hosted on your own hosting, so paste the direct audio file link. Add one sample per line in this format:
 
 ```text
-Title | assets/voice/file-name.mp3 | Optional note
+Title | Direct audio URL | Optional note
 ```
 
 Examples:
 
 ```text
-Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
-Character demo | assets/voice/character-demo.mp3 | Dramatic voice
-Short demo | assets/voice/short-demo.wav | Soft and calm tone
+Voice reel | https://your-hosting.com/voice-reel.mp3 | Character voices and narration
+Character demo | https://your-hosting.com/character-demo.mp3 | Dramatic voice
+Short demo | https://your-hosting.com/short-demo.wav | Soft and calm tone
 ```
 
-Upload the audio files to `assets/voice/` in this repo first. Then add or edit the lines in the txtnode note. Blank lines and lines starting with `#` are ignored. The player supports mp3, wav, ogg, m4a, aac, flac, opus and webm.
+The link must point directly to the audio file, not to a webpage. Blank lines and lines starting with `#` are ignored. The player supports mp3, wav, ogg, m4a, aac, flac, opus and webm.
 
-The page connects to the txtnode note through Socket.IO on every load. If txtnode is unavailable, the player falls back to `voice-semples.text` in this repo. Keep audio files inside `assets/voice/` and use simple lowercase file names without spaces.
+The page connects to the txtnode note through Socket.IO on every load. If txtnode is unavailable, the player falls back to `voice-semples.text` in this repo.
 
 The public txtnode note can be edited by anyone who has the link, so only share it with people you trust.
 

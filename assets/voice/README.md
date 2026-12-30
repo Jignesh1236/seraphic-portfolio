@@ -1,28 +1,25 @@
 # Voice samples folder
 
-Upload audio files here from GitHub:
+Voice files are hosted on your own hosting, so this folder is not required for live samples.
 
-1. Open this folder on GitHub.
-2. Click **Add file**, then **Upload files**.
-3. Drag your audio files in and click **Commit changes**.
-4. Open the public txtnode note and add one line per sample:
+Upload the audio to your hosting, copy the direct audio file link, then open the public txtnode note and add one line per sample:
 
 https://txtnode.com/notes/seraphichaze-voice
 
 Format:
 
 ```text
-Title | assets/voice/your-file.mp3 | Optional note
+Title | Direct audio URL | Optional note
 ```
 
 Examples:
 
 ```text
-Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
-Character demo | assets/voice/character-demo.mp3 | Dramatic voice
-Short demo | assets/voice/short-demo.wav | Soft and calm tone
+Voice reel | https://your-hosting.com/voice-reel.mp3 | Character voices and narration
+Character demo | https://your-hosting.com/character-demo.mp3 | Dramatic voice
+Short demo | https://your-hosting.com/short-demo.wav | Soft and calm tone
 ```
 
-Keep file names simple, lowercase and without spaces. Good formats are mp3, wav, ogg, m4a, aac, flac, opus and webm. Keep each file under 100 MB, and mp3 around 2 to 5 MB is ideal for fast loading.
+The link must point directly to the audio file, not to a webpage. Good formats are mp3, wav, ogg, m4a, aac, flac, opus and webm.
 
 The txtnode note is public and editable without login. Anyone with the link can edit it, so only share the link with people you trust.

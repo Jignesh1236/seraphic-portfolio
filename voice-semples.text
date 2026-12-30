@@ -5,13 +5,16 @@
 #
 # This local file is only a fallback if txtnode is unavailable.
 #
+# Audio files are hosted on your own hosting.
+# Paste the direct audio file link, not a page link.
+#
 # Format:
-# Title | assets/voice/file-name.mp3 | Optional note
+# Title | Direct audio URL | Optional note
 #
 # Examples:
-# Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
-# Character demo | assets/voice/character-demo.mp3 | Dramatic voice
-# Short demo | assets/voice/short-demo.wav | Soft and calm tone
+# Voice reel | https://your-hosting.com/voice-reel.mp3 | Character voices and narration
+# Character demo | https://your-hosting.com/character-demo.mp3 | Dramatic voice
+# Short demo | https://your-hosting.com/short-demo.wav | Soft and calm tone
 #
 # Blank lines and lines starting with # are ignored.
 # Supported audio types: mp3, wav, ogg, m4a, aac, flac, opus, webm
