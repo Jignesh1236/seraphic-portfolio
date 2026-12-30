@@ -17,38 +17,24 @@ No build step is required. Open `index.html` through any static server, or uploa
 
 ## Voice samples
 
-You can upload audio files in two ways.
-
-**Option 1: Upload to this repo**
-
 1. Open `assets/voice/` on GitHub.
 2. Click **Add file**, then **Upload files**.
 3. Drag your mp3 or wav files in and click **Commit changes**.
 4. Open `voice-semples.text` in the repo root and add one line per sample:
 
 ```text
+Title | assets/voice/file-name.mp3 | Optional note
+```
+
+Examples:
+
+```text
 Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
+Character demo | assets/voice/character-demo.mp3 | Dramatic voice
+Short demo | assets/voice/short-demo.wav | Soft and calm tone
 ```
 
-**Option 2: Use an external direct audio link**
-
-Upload the audio to any public host that gives a direct file link, then add it to `voice-semples.text`.
-
-Do not use YouTube page links, Instagram page links or Google Drive preview links. The player needs a direct audio URL.
-
-Edit `voice-semples.text` and add one sample per line:
-
-```text
-Title | https://example.com/voice-reel.mp3 | Optional note
-```
-
-A direct audio URL on its own also works:
-
-```text
-https://example.com/demo.wav
-```
-
-Blank lines and lines starting with `#` are ignored. The player supports direct audio links such as mp3, wav, ogg, m4a, aac, flac, opus and webm. Keep the file name exactly `voice-semples.text` because the page loads that path.
+Blank lines and lines starting with `#` are ignored. The player supports mp3, wav, ogg, m4a, aac, flac, opus and webm. Keep the file name exactly `voice-semples.text` because the page loads that path. Keep audio files inside `assets/voice/` and use simple lowercase file names without spaces.
 
 If the file has no active lines, the page shows the built in empty state. When links are added, the player builds the list automatically on the next page load.
 
