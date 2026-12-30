@@ -17,6 +17,25 @@ No build step is required. Open `index.html` through any static server, or uploa
 
 ## Voice samples
 
+You can upload audio files in two ways.
+
+**Option 1: Upload to this repo**
+
+1. Open `assets/voice/` on GitHub.
+2. Click **Add file**, then **Upload files**.
+3. Drag your mp3 or wav files in and click **Commit changes**.
+4. Open `voice-semples.text` in the repo root and add one line per sample:
+
+```text
+Voice reel | assets/voice/voice-reel.mp3 | Character voices and narration
+```
+
+**Option 2: Use an external direct audio link**
+
+Upload the audio to any public host that gives a direct file link, then add it to `voice-semples.text`.
+
+Do not use YouTube page links, Instagram page links or Google Drive preview links. The player needs a direct audio URL.
+
 Edit `voice-semples.text` and add one sample per line:
 
 ```text
